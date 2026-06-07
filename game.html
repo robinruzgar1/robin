@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Robin Games</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="loader">
+    <div class="loader-box">
+        <div class="spinner"></div>
+        <h2>Robin Rüzgar Atılgan</h2>
+        <p>tarafından geliştirildi</p>
+    </div>
+</div>
+
+<header>
+    <div class="logo">🎮 Robin Games</div>
+
+    <nav>
+        <a href="index.html">Anasayfa</a>
+        <a href="game.html">Oyunlar</a>
+    </nav>
+</header>
+
+<section class="hero small">
+
+    <div class="hero-content">
+        <h1>Oyun Merkezi</h1>
+        <p>Mini oyunları keşfet ve eğlen.</p>
+    </div>
+
+</section>
+
+<section class="cards">
+
+    <div class="game-card">
+
+        <h2>👻 Korku Kapısı</h2>
+
+        <p>Karanlık kapıyı açmaya cesaretin var mı?</p>
+
+        <button onclick="korku()">Kapıyı Aç</button>
+
+        <div id="korkuSonuc"></div>
+
+    </div>
+
+    <div class="game-card">
+
+        <h2>🎲 Sayı Tahmin Oyunu</h2>
+
+        <p>1-100 arası sayı tuttum.</p>
+
+        <input type="number" id="tahmin">
+
+        <button onclick="tahminEt()">
+            Tahmin Et
+        </button>
+
+        <div id="sonuc"></div>
+
+    </div>
+
+</section>
+
+<footer>
+    Robin Rüzgar Atılgan tarafından geliştirildi.
+</footer>
+
+<script src="script.js"></script>
+
+<script>
+
+let sayi = Math.floor(Math.random()*100)+1;
+
+function tahminEt(){
+
+    let tahmin = Number(
+        document.getElementById("tahmin").value
+    );
+
+    let sonuc =
+    document.getElementById("sonuc");
+
+    if(tahmin === sayi){
+
+        sonuc.innerHTML =
+        "🎉 Tebrikler doğru bildin!";
+
+        sayi = Math.floor(Math.random()*100)+1;
+
+    }
+    else if(tahmin < sayi){
+
+        sonuc.innerHTML =
+        "⬆️ Daha büyük sayı dene.";
+
+    }
+    else{
+
+        sonuc.innerHTML =
+        "⬇️ Daha küçük sayı dene.";
+
+    }
+}
+
+function korku(){
+
+    const olaylar = [
+
+        "👻 Hayalet seni gördü!",
+        "💀 Işıklar söndü!",
+        "🔪 Bir gölge yaklaşıyor!",
+        "😱 Arkanda bir ses duydun!",
+        "🏃 Kaçmayı başardın!"
+
+    ];
+
+    const secim =
+    olaylar[Math.floor(
+        Math.random()*olaylar.length
+    )];
+
+    document.getElementById(
+        "korkuSonuc"
+    ).innerHTML = secim;
+
+}
+
+</script>
+
+</body>
+</html>
